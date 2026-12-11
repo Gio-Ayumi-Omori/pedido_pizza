@@ -1,6 +1,5 @@
 package model;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class Pedido {
@@ -9,28 +8,23 @@ public class Pedido {
     private int numero;
     private String bairro;
     private double taxaEntrega;
-    private List<ItemPedido> itens;
+    private String itens;
 
-    public Pedido() {
-        this.itens = new ArrayList<>();
+    public Pedido() {        
     }
 
     public Pedido(String bairro, double taxaEntrega) {
         this.numero = proximoNumero;
         this.bairro = bairro;
         this.taxaEntrega = taxaEntrega;
-        this.itens = new ArrayList<>();
-    }
-
-    public void adicionarItem(ItemPedido item) {
-        itens.add(item);
+        this.itens = "";
     }
 
     public double calcularTotalPizzas() {
         double total = 0;
-        for (ItemPedido item : itens) {
-            total += item.calcularSubtotal();
-        }
+        //for (ItemPedido item : itens) {
+        //    total += item.calcularSubtotal();
+        //}
         return total;
     }
 
@@ -50,7 +44,7 @@ public class Pedido {
         return taxaEntrega;
     }
 
-    public List<ItemPedido> getItens() {
+    public String getItens() {
         return itens;
     }
 }
